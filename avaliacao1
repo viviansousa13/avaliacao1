@@ -1,0 +1,72 @@
+import java.util.Scanner;
+public class ConversaoTemperatura {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        System.out.println("=== CONVERSOR DE TEMPERATURA ===");
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+        double celsius = entrada.nextDouble();
+
+        // Cálculos das conversões
+        double fahrenheit = (celsius * 9 / 5) + 32;
+        double kelvin = celsius + 273.15;
+
+        // Exibição dos resultados
+        System.out.println("\n=== RESULTADOS ===");
+        System.out.printf("Temperatura em Celsius: %.2f °C%n", celsius);
+        System.out.printf("Temperatura em Fahrenheit: %.2f °F%n", fahrenheit);
+        System.out.printf("Temperatura em Kelvin: %.2f K%n", kelvin);
+
+        entrada.close();
+    }
+}
+//parte 2
+
+import java.util.Scanner;
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        double[] notas = new double[8]; // 8 notas no total
+        double[] mediasBimestrais = new double[4]; // 4 bimestres
+        double[] mediasSemestrais = new double[2]; // 2 semestres
+
+        System.out.println("=== SISTEMA DE MÉDIAS ESCOLARES ===");
+        System.out.println("Digite as 8 notas anuais do aluno:\n");
+
+        // Entrada das 8 notas
+        for (int i = 0; i < notas.length; i++) {
+            System.out.print("Digite a nota " + (i + 1) + ": ");
+            notas[i] = entrada.nextDouble();
+        }
+
+        // Cálculo das médias bimestrais (duas notas por bimestre)
+        int contador = 0;
+        for (int i = 0; i < 4; i++) {
+            mediasBimestrais[i] = (notas[contador] + notas[contador + 1]) / 2;
+            contador += 2;
+        }
+
+        // Cálculo das médias semestrais (dois bimestres por semestre)
+        mediasSemestrais[0] = (mediasBimestrais[0] + mediasBimestrais[1]) / 2;
+        mediasSemestrais[1] = (mediasBimestrais[2] + mediasBimestrais[3]) / 2;
+
+        // Cálculo da média final
+        double mediaFinal = (mediasSemestrais[0] + mediasSemestrais[1]) / 2;
+
+        // Exibição dos resultados
+        System.out.println("\n=== RESULTADOS ===");
+        System.out.printf("1º Bimestre: %.1f%n", mediasBimestrais[0]);
+        System.out.printf("2º Bimestre: %.1f%n", mediasBimestrais[1]);
+        System.out.printf("1º Semestre: %.1f%n", mediasSemestrais[0]);
+        System.out.println("----------------------");
+        System.out.printf("3º Bimestre: %.1f%n", mediasBimestrais[2]);
+        System.out.printf("4º Bimestre: %.1f%n", mediasBimestrais[3]);
+        System.out.printf("2º Semestre: %.1f%n", mediasSemestrais[1]);
+        System.out.println("----------------------");
+        System.out.printf("Média Final: %.1f%n", mediaFinal);
+
+        entrada.close();
+    }
+}
+
